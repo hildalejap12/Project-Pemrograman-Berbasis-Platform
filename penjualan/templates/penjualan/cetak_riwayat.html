@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cetak Riwayat Pesanan</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        h2 { text-align: center; margin-top: 20px; }
+        .total-row { font-weight: bold; background-color: #eaeaea; }
+    </style>
+</head>
+<body onload="window.print()">
+
+    <h2>Riwayat Pesanan</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Pembeli</th>
+                <th>Menu</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transaksi %}
+            <tr>
+                <td>{{ t.tanggal|date:"d M Y H:i" }}</td>
+                <td>{{ t.nama_pembeli }}</td>
+                <td>
+                    <ul>
+                        {% for d in t.details.all %}
+                        <li>{{ d.menu.nama_menu }} (x{{ d.jumlah }})</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>Rp{{ t.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
